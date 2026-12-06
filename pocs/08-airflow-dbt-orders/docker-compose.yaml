@@ -25,8 +25,6 @@
 # This configuration supports basic configuration using environment variables or an .env file
 # The following variables are supported:
 #
-# AIRFLOW_IMAGE_NAME           - Docker image name used to run Airflow.
-#                                Default: apache/airflow:3.4.0
 # AIRFLOW_UID                  - User ID in Airflow containers
 #                                Default: 50000
 # AIRFLOW_PROJ_DIR             - Base path to which all the files will be volumed.
@@ -119,6 +117,9 @@ services:
   mock-service:
     build: ./service
     init: true  # so `docker compose stop` stops it at once (Python as PID 1 ignores SIGTERM)
+    logging:
+      options:
+        max-size: "10m"  # it logs every 2s forever; keep only the latest 10 MB
     environment:
       PGHOST: postgres
       PGDATABASE: app
