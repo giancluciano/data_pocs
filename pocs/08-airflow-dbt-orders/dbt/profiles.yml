@@ -1,0 +1,14 @@
+# Same file works in Airflow (DBT_HOST=postgres, set in docker-compose.yaml)
+# and on your machine (DBT_HOST unset -> localhost). Credentials come from .env.
+orders:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DBT_HOST', 'localhost') }}"
+      port: 5432
+      user: "{{ env_var('POSTGRES_USER') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD') }}"
+      dbname: app
+      schema: analytics
+      threads: 4

@@ -123,10 +123,10 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done (doc written)
 
 ### 08 — Orchestration & Transformation
 - [ ] Job scheduling
-- [ ] Apache Airflow
+- [~] Apache Airflow
 - [ ] Prefect
 - [ ] Luigi
-- [ ] dbt
+- [~] dbt
 
 ### 09 — Cloud & Infrastructure
 - [ ] Cloud computing & cloud architectures
@@ -176,3 +176,4 @@ Phases are my own grouping for study order.
 | # | POC | Topic | Doc | Status |
 |---|-----|-------|-----|--------|
 | 01 | [lifecycle-weather-airflow](pocs/01-lifecycle-weather-airflow/) | Data Engineering Lifecycle + Airflow basics (Open-Meteo → SQLite) | [note](docs/01-data-engineering-lifecycle.md) | in progress |
+| 08 | [airflow-dbt-orders](pocs/08-airflow-dbt-orders/) | Airflow + dbt over a live orders DB (mock service → Postgres → dbt) | [note](docs/08-airflow-dbt.md) | in progress |

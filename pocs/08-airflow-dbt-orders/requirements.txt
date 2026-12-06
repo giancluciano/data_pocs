@@ -1,0 +1,3 @@
+dbt-postgres==1.11.0
+# pinned: dbt-postgres allows pre-releases, pip would pick a dbt-core beta
+dbt-core==1.12.8

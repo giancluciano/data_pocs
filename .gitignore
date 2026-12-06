@@ -229,3 +229,5 @@ pocs/**/volumes/
 pocs/**/logs/
 pocs/**/.env
 pocs/**/config/airflow.cfg
+# dbt
+pocs/**/dbt_packages/

@@ -1,0 +1,10 @@
+name: orders
+version: "1.0.0"
+profile: orders
+
+model-paths: ["models"]
+clean-targets: ["target", "dbt_packages"]
+
+# Off everywhere (Airflow and laptop); also stops dbt writing .user.yml into this folder.
+flags:
+  send_anonymous_usage_stats: false
