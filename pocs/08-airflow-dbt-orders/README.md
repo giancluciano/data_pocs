@@ -77,6 +77,16 @@ docker compose up -d --build    # first build takes a few minutes (dbt install)
 - Postgres from any machine on the LAN: `psql -h <this-host-ip> -U <POSTGRES_USER> -d app`
 - Service logs: `docker compose logs -f mock-service`
 
+Query the database with [pgcli](https://www.pgcli.com/) (psql with autocomplete; install once with `sudo apt install pgcli`):
+
+```bash
+# from this folder: loads POSTGRES_USER / POSTGRES_PASSWORD from .env
+set -a; source .env; set +a
+pgcli postgresql://$POSTGRES_USER:$POSTGRES_PASSWORD@localhost:5432/app
+```
+
+From another machine, use this host's IP instead of `localhost`.
+
 dbt **inside Airflow** (what a DAG task runs): `dbt` is on PATH, project and profiles dir are preset via
 `DBT_PROJECT_DIR` / `DBT_PROFILES_DIR`, so a task can simply run `dbt run`. Try it by hand:
 
